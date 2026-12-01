@@ -11,7 +11,7 @@ Final project for Machine Learning and Robotics.
 1. **Data.** About 50,000 recipes from the Food.com "Recipes and Reviews" dataset on Kaggle. `prepare_data.py` cleans the ingredient lists (the CSV stores them as R-style strings like `c("garlic", "onion")`) and saves a smaller file.
 2. **Matching.** Each recipe's ingredient list is turned into a TF-IDF vector with scikit-learn, so rare ingredients count for more than common ones like salt. Your ingredients become a vector the same way, and cosine similarity picks the 200 closest recipes.
 3. **Have vs. need, and re-ranking.** For each candidate, the app splits the recipe's ingredients into ones you have and ones you're missing, then re-ranks the candidates: recipes that use more of your ingredients come first, and among those, the ones that need the fewest extra ingredients. Cosine similarity alone tends to favor very short recipes, like a three-ingredient sauce, so this step makes the results more useful for actually cooking.
-4. **Optional Claude suggestion.** If you add an Anthropic API key, the top 5 matches are sent to Claude, which ranks them by how few ingredients you'd need to buy and suggests substitutions. Without a key the app works the same, just without this box.
+4. **Optional add-on.** The core app needs no API keys. If you add an Anthropic API key, an extra box sends the top 5 matches to Claude for substitution ideas. It's off by default, and the screenshot above doesn't use it.
 
 ## Setup
 
