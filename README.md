@@ -12,7 +12,6 @@ Final project for Machine Learning and Robotics.
 2. **Matching.** Each recipe's ingredient list is turned into a TF-IDF vector with scikit-learn, so rare ingredients count for more than common ones like salt. Your ingredients become a vector the same way, and cosine similarity picks the 200 closest recipes.
 3. **Have vs. need, and re-ranking.** For each candidate, the app splits the recipe's ingredients into ones you have and ones you're missing, then re-ranks the candidates: recipes that use more of your ingredients come first, and among those, the ones that need the fewest extra ingredients. Cosine similarity alone tends to favor very short recipes, like a three-ingredient sauce, so this step makes the results more useful for actually cooking.
 4. **Optional Claude suggestion.** If you add an Anthropic API key, the top 5 matches are sent to Claude, which ranks them by how few ingredients you'd need to buy and suggests substitutions. Without a key the app works the same, just without this box.
-5. **Bonus: cuisine classifier.** `cuisine_classifier.py` trains a logistic regression on the Kaggle "What's Cooking?" data to predict a recipe's cuisine (Italian, Mexican, etc.) from its ingredients.
 
 ## Setup
 
@@ -54,16 +53,6 @@ streamlit run app.py
 
 It opens in your browser at http://localhost:8501.
 
-## Bonus: cuisine classifier
-
-Download `train.json` from https://www.kaggle.com/competitions/whats-cooking/data (you have to accept the competition rules), put it in `data/`, and run:
-
-```bash
-python cuisine_classifier.py
-```
-
-It prints the test accuracy and a per-cuisine report.
-
 ## Files
 
 | File | What it does |
@@ -72,10 +61,8 @@ It prints the test accuracy and a per-cuisine report.
 | `recommender.py` | TF-IDF model and cosine similarity search |
 | `prepare_data.py` | Cleans the raw Food.com CSV |
 | `claude_helper.py` | Optional Claude ranking and suggestion |
-| `cuisine_classifier.py` | Bonus cuisine prediction experiment |
 
 ## Data and references
 
 - Food.com Recipes and Reviews, Kaggle (irkaal/foodcom-recipes-and-reviews)
-- What's Cooking?, Kaggle competition (Yummly data)
 - Pedregosa et al., "Scikit-learn: Machine Learning in Python," JMLR 12, 2011
